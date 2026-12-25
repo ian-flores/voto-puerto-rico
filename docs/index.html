@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voto PR: Puerto Rico’s elections, 2004 to 2024</title>
+<meta name="description" content="Papers and short films about Puerto Rico’s elections for governor, by Ian Flores Siaca.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="home.js"></script>
+</head>
+<body>
+<header class="top wrap"><b>Voto PR</b><nav><a href="#papers">Papers and films</a><a href="#about">About</a></nav></header>
+<main>
+<section class="hero wrap">
+<h1>Two parties once took nearly every vote in Puerto Rico</h1>
+<p class="lead">In 2004 the Partido Nuevo Progresista (PNP) and the Partido Popular Democrático (PPD) shared 97% of the vote for governor. By 2024 they shared 63%. Choose a year or a municipality to follow the change.</p>
+<div class="atlas">
+<div><svg id="map" viewBox="109.5 -277.7 220.7 74.2" role="img" aria-label="Map of the combined PNP and PPD share in each municipality"></svg>
+<div class="scale"><span>100%</span><i></i><span>50%</span></div>
+<fieldset class="years"><legend>Election</legend><label><input type="radio" name="year" value="2004">2004</label><label><input type="radio" name="year" value="2008">2008</label><label><input type="radio" name="year" value="2012">2012</label><label><input type="radio" name="year" value="2016">2016</label><label><input type="radio" name="year" value="2020">2020</label><label><input type="radio" name="year" value="2024">2024</label></fieldset></div>
+<div class="read" aria-live="polite"><output id="share">62.7%</output><p id="where">of the 2024 vote for governor in Puerto Rico went to the PNP and PPD together.</p>
+<label for="town">Municipality</label><select id="town"><option value="">All of Puerto Rico</option></select></div>
+</div>
+</section>
+<section class="overview wrap"><div><h2>Start with the overview</h2>
+<p>A film of a minute and a half introduces the three papers. All the films have captions and a synthetic narrator.</p></div>
+<button class="film" data-src="films/overview.mp4" aria-label="Play the overview film, 1 min 36 s"><img src="films/overview.jpg" alt="" width="1280" height="628" loading="lazy"></button></section>
+<section class="papers wrap" id="papers" aria-label="Papers and films">
+<article class="paper" id="paper-1">
+<div><button class="film" data-src="films/paper-1.mp4" aria-label="Play the film about paper 1, 2 min 12 s"><img src="films/paper-1.jpg" alt="" width="1280" height="628" loading="lazy"></button></div>
+<div><h2>When did two-party politics give way?</h2>
+<p class="full">When the leading pair changes in Puerto Rico’s gubernatorial elections, 2004–2024</p>
+<p class="sum">The two established parties lost share in all 78 municipalities in 2016 and again in 2020, yet kept the top two places everywhere. In 2024 the PPD fell out of the top two in 46. In 14 of those it was already third in 2020 if two later allies are counted together.</p>
+<div class="acts"><a class="go" href="reader.html?paper=1">Read the paper</a>
+<a href="reader.html?paper=1&amp;doc=appendix">Read the appendix</a>
+<a href="papers/paper-1-article.pdf" download>Download PDF</a>
+<a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-1">Code and data</a></div>
+<details><summary>Abstract</summary><p>Puerto Rico’s two established parties lost support across the island before either lost its place among the local leaders. We trace both changes in 78 municipalities across six gubernatorial elections. In 2016 and 2020 their combined share fell everywhere while they kept the top two places. In 2024 the Partido Popular Democrático (PPD) left the leading pair in 46 municipalities. The main challenger was backed by two parties that had run separately in 2020. Counting those parties together in both years, the PPD already ranked third in 14 of the 46. Their joint share rose 3.39 points islandwide while the PPD lost 10.23. The established parties lost share as the two local leaders gained it in 29 municipalities with 55.69% of valid votes, or 22 with 45.86% when both changes exceed half a point. An alliance can turn earlier erosion into a visible change of rank.</p></details></div>
+</article>
+<article class="paper" id="paper-2">
+<div><button class="film" data-src="films/paper-2.mp4" aria-label="Play the film about paper 2, 2 min 35 s"><img src="films/paper-2.jpg" alt="" width="1280" height="628" loading="lazy"></button></div>
+<div><h2>What do stable places leave out?</h2>
+<p class="full">Who Gets Left Off the Map? Geographic Selection in Panels of Stable Precincts</p>
+<p class="sum">Following only places whose boundaries stayed the same understated the Independence Party by half a point in 2012 and by more than six in 2024. Most of the 2024 error comes from giving municipalities the wrong weight. The paper repeats the test in 48 states and Washington, D.C.</p>
+<div class="acts"><a class="go" href="reader.html?paper=2">Read the paper</a>
+<a href="reader.html?paper=2&amp;doc=appendix">Read the appendix</a>
+<a href="papers/paper-2-article.pdf" download>Download PDF</a>
+<a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-2">Code and data</a></div>
+<details><summary>Abstract</summary><p>How much electoral change do researchers miss when they follow only places with stable boundaries? In Puerto Rico, 182 matched units understate support for the Puerto Rican Independence Party by 0.52 percentage points in 2012 and 6.29 in 2024. Unequal municipal weights are the largest source at six geographic thresholds. Across 48 American states and the District of Columbia, errors in the 2016–2020 presidential swing are usually small. In New York, matched precincts show a 1.01-point Democratic gain while the full vote barely moved. Restoring county weights reduces that error from 1.06 to −0.10 points, but reweighting increases the error in 13 jurisdictions. New Mexico’s matched precincts also miss most of the growth in turnout inequality by income.</p></details></div>
+</article>
+<article class="paper" id="paper-3">
+<div><button class="film" data-src="films/paper-3.mp4" aria-label="Play the film about paper 3, 2 min 2 s"><img src="films/paper-3.jpg" alt="" width="1280" height="628" loading="lazy"></button></div>
+<div><h2>What can a map say about voters?</h2>
+<p class="full">From places to voters? How large must local differences be to explain an election?</p>
+<p class="sum">Juan Dalmau did better in places with more college graduates. That alone can’t show how graduates voted. The paper calculates how much neighbors would have to differ for each claim about them to be true.</p>
+<div class="acts"><a class="go" href="reader.html?paper=3">Read the paper</a>
+<a href="reader.html?paper=3&amp;doc=appendix">Read the appendix</a>
+<a href="papers/paper-3-article.pdf" download>Download PDF</a>
+<a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-3">Code and data</a></div>
+<details><summary>Abstract</summary><p>When a survey or model claims that two groups voted differently, how large must their differences be within neighborhoods? We derive two minimums that any such claim must meet while preserving every observed vote share and the assumed group sizes. One is the smallest ceiling on local differences. The other is their smallest weighted average. In Puerto Rico’s 2024 gubernatorial election, graduates lived disproportionately in places where Juan Dalmau was popular. Among eligible ordinary ballots, and assuming participation mirrored adult residence, a tie between graduates and other voters requires local differences that average at least 5.42 points across electoral units. Two ecological models imply opposite signs for Dalmau, and each requires an average above 37 points. In two American surveys, by comparison, graduates and other voters in the same ZIP code or polling place differed in support for Donald Trump by an average of about 7 to 9 points.</p></details></div>
+</article>
+</section>
+</main>
+<footer class="about wrap" id="about">
+<h2>About this project</h2>
+<p>Voto PR is research by Ian Flores Siaca. The papers are preprints and have not been peer reviewed. Each one describes how AI tools were used in the code, analysis and text.</p>
+<p>Election returns come from <a href="https://electionspuertorico.org/">Elecciones en Puerto Rico</a> and the Comisión Estatal de Elecciones. Municipal boundaries come from the U.S. Census Bureau, and the map leaves out the islands of Mona and Desecheo. Each paper lists its full sources.</p>
+<p>The <a href="https://github.com/ian-flores/voto-puerto-rico">code and data on GitHub</a> reproduce the results of each paper.</p>
+<p>For questions or corrections, write to <a href="mailto:iflores.siaca@hey.com">iflores.siaca@hey.com</a>.</p>
+</footer>
+</body>
+</html>

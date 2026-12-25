@@ -1,0 +1,3 @@
+generator,n,reversals,contextual_low,contextual_median,contextual_high,no_slope_low,no_slope_median,no_slope_high,contextual_width_low,contextual_width_median,contextual_width_high,no_slope_width_low,no_slope_width_median,no_slope_width_high
+cluster,100,100,-30.46014395,-26.53971936,-20.55201526,41.29167708,44.99366142,49.40578561,4.66157347,6.32986226,11.73498962,5.36977736,5.66786101,6.11766831
+flat,100,7,-13.19232090,14.32380502,46.93572962,39.04621724,43.11093955,47.29110646,23.16180577,64.72685740,75.31764971,5.54817067,5.86943262,6.34962747

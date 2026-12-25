@@ -1,0 +1,19 @@
+{
+  "flow11": "https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/2011/county-to-county-migration-2007-2011/ctyxcty_us.txt",
+  "pep19": "https://www2.census.gov/programs-surveys/popest/tables/2010-2019/municipios/totals/prm-est2019-annres.xlsx",
+  "pep24": "https://www2.census.gov/programs-surveys/popest/tables/2020-2024/municipios/totals/prm-est2024-pop.xlsx",
+  "annual2011": "https://data.bls.gov/cew/data/files/2011/csv/2011_annual_singlefile.zip",
+  "jobs2015": "https://data.bls.gov/cew/data/api/2015/a/industry/10.csv",
+  "jobs2019": "https://data.bls.gov/cew/data/api/2019/a/industry/10.csv",
+  "jobs2023": "https://data.bls.gov/cew/data/api/2023/a/industry/10.csv",
+  "pa0": "https://www.fema.gov/api/open/v2/PublicAssistanceGrantAwardActivities?$filter=stateAbbreviation%20eq%20%27PR%27&$top=10000&$count=true&$orderby=id&$skip=0",
+  "pa1": "https://www.fema.gov/api/open/v2/PublicAssistanceGrantAwardActivities?$filter=stateAbbreviation%20eq%20%27PR%27&$top=10000&$count=true&$orderby=id&$skip=10000",
+  "pa2": "https://www.fema.gov/api/open/v2/PublicAssistanceGrantAwardActivities?$filter=stateAbbreviation%20eq%20%27PR%27&$top=10000&$count=true&$orderby=id&$skip=20000",
+  "pa3": "https://www.fema.gov/api/open/v2/PublicAssistanceGrantAwardActivities?$filter=stateAbbreviation%20eq%20%27PR%27&$top=10000&$count=true&$orderby=id&$skip=30000",
+  "Owners4339": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=disasterNumber%20eq%204339&$top=10000&$count=true",
+  "Owners4671": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=disasterNumber%20eq%204671&$top=10000&$count=true",
+  "Owners4473": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=disasterNumber%20eq%204473&$top=10000&$count=true",
+  "Renters4339": "https://www.fema.gov/api/open/v2/HousingAssistanceRenters?$filter=disasterNumber%20eq%204339&$top=10000&$count=true",
+  "Renters4671": "https://www.fema.gov/api/open/v2/HousingAssistanceRenters?$filter=disasterNumber%20eq%204671&$top=10000&$count=true",
+  "Renters4473": "https://www.fema.gov/api/open/v2/HousingAssistanceRenters?$filter=disasterNumber%20eq%204473&$top=10000&$count=true"
+}

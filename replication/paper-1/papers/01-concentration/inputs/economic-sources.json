@@ -1,0 +1,5 @@
+{
+  "pep": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/puerto-rico/prm-est00int-agesex-5yr.csv",
+  "bls2003": "https://data.bls.gov/cew/data/files/2003/csv/2003_annual_singlefile.zip",
+  "bls2007": "https://data.bls.gov/cew/data/files/2007/csv/2007_annual_singlefile.zip"
+}

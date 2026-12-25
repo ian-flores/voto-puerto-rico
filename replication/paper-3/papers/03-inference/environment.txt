@@ -1,0 +1,6 @@
+pandas==3.1.2
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+beautifulsoup4==4.15.0
+python-docx==1.2.0

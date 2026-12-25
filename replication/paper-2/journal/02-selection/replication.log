@@ -1,0 +1,30 @@
+Python 3.12.14
+Running scripts/analyze.py
+2004 182
+2008 182
+182 182 flag00  flag10
+P       A         182
+dtype: int64
+{'code': 182, '90': 95, '95': 86, '98': 63, '99': 52, 'direct': 51}
+registration filter 61
+Running scripts/robustness.py
+Running scripts/figures.py
+Running scripts/render.py
+Running journal/selection.py
+Wrote 24 rows for Tables 2 and 3. Municipal estimate 31.94%, error -2.52 points. Annual calibration error -2.30 points.
+Running journal/us_panels.py
+Wrote 153 state comparisons.
+         n  small    raw  reweighted  better  worse  current  fixed  clear  current_sign  fixed_sign  coverage
+0.90  49.0   46.0  0.085       0.048    31.0    7.0    0.932  0.594   12.0          12.0         7.0    -0.766
+0.95  49.0   45.0  0.100       0.058    30.0    8.0    0.919  0.517   17.0          17.0        10.0    -0.800
+0.98  49.0   43.0  0.141       0.071    29.0   13.0    0.919  0.400   23.0          23.0        12.0    -0.818
+Running journal/us_income.py
+Wrote 153 income comparisons.
+      area  cutoff  coverage  full_2016  full_2020  full_change  panel_2016  panel_2020  panel_change  reweighted_2016  reweighted_2020  reweighted_change  error  reweighted_error
+       All    0.90     82.69      27.06      32.20         5.14       28.73       33.38          4.65            27.58            32.77               5.18  -0.50              0.04
+       All    0.95     81.15      27.06      32.20         5.14       28.82       33.38          4.56            28.15            33.16               5.01  -0.58             -0.13
+       All    0.98     78.77      27.06      32.20         5.14       28.86       33.38          4.52            28.65            33.13               4.47  -0.62             -0.67
+Without CA    0.90     91.13      28.38      33.08         4.70       28.99       33.59          4.60            28.80            33.39               4.59  -0.10             -0.11
+Without CA    0.95     89.96      28.38      33.08         4.70       29.02       33.58          4.56            28.82            33.39               4.56  -0.14             -0.14
+Without CA    0.98     88.02      28.38      33.08         4.70       29.02       33.58          4.56            28.81            33.39               4.58  -0.14             -0.12
+Reproduced paper 2 in papers/02-selection
