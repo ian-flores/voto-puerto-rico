@@ -37,6 +37,10 @@ Each folder also holds an earlier, longer working paper (v1.2.1), which the scri
 
 ## Data
 
-Election returns come from [Elecciones en Puerto Rico](https://electionspuertorico.org/) and the Comisión Estatal de Elecciones. Demographic and boundary data come from the U.S. Census Bureau. Papers 2 and 3 also use American precinct files and surveys, cited in each article. The World Values Survey does not allow redistribution, so Paper 3 includes only estimates from it and the code that produces them. Sources keep their own terms.
+Election returns come from [Elecciones en Puerto Rico](https://electionspuertorico.org/) and the Comisión Estatal de Elecciones. Demographic and boundary data come from the U.S. Census Bureau. Papers 2 and 3 also use American precinct files and surveys, cited in each article. The World Values Survey does not allow redistribution, so Paper 3 includes only estimates from it and the code that produces them. 
 
-The website in `docs` uses [PDF.js](docs/pdfjs/LICENSE) and the fonts [Fraunces](docs/fonts/fraunces-OFL.txt) and [Hanken Grotesk](docs/fonts/hanken-OFL.txt).
+## License
+
+The papers, films, figures, website and code are © 2026 Ian Flores Siaca, licensed under [CC BY 4.0](LICENSE). You may share and adapt them, including commercially, if you give credit, link to the license and note any changes.
+
+The license does not cover material from others. Election returns, Census files, precinct files and survey responses keep the terms of their sources. The website in `docs` uses [PDF.js](docs/pdfjs/LICENSE) and the fonts [Fraunces](docs/fonts/fraunces-OFL.txt) and [Hanken Grotesk](docs/fonts/hanken-OFL.txt), under their own licenses.
