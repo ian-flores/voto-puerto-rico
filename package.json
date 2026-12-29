@@ -1,0 +1,17 @@
+{
+  "name": "voto-pr",
+  "private": true,
+  "scripts": {
+    "dev": "http-server docs -a 127.0.0.1 -c-1",
+    "test": "node tests/site.mjs",
+    "films:proof": "cd films-src && node render.js --proof",
+    "films:render": "cd films-src && node render.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@napi-rs/canvas": "1.2.1",
+    "http-server": "14.1.1",
+    "playwright": "1.66.1"
+  },
+  "type": "module"
+}

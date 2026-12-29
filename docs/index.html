@@ -1,72 +1,396 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voto PR: Puerto Rico’s elections, 2004 to 2024</title>
-<meta name="description" content="Papers and short films about Puerto Rico’s elections for governor, by Ian Flores Siaca.">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
-<script type="module" src="home.js"></script>
-</head>
-<body>
-<header class="top wrap"><b>Voto PR</b><nav><a href="#papers">Papers and films</a><a href="#about">About</a></nav></header>
-<main>
-<section class="hero wrap">
-<h1>Two parties once took nearly every vote in Puerto Rico</h1>
-<p class="lead">In 2004 the Partido Nuevo Progresista (PNP) and the Partido Popular Democrático (PPD) shared 97% of the vote for governor. By 2024 they shared 63%. Choose a year or a municipality to follow the change.</p>
-<div class="atlas">
-<div><svg id="map" viewBox="109.5 -277.7 220.7 74.2" role="img" aria-label="Map of the combined PNP and PPD share in each municipality"></svg>
-<div class="scale"><span>100%</span><i></i><span>50%</span></div>
-<fieldset class="years"><legend>Election</legend><label><input type="radio" name="year" value="2004">2004</label><label><input type="radio" name="year" value="2008">2008</label><label><input type="radio" name="year" value="2012">2012</label><label><input type="radio" name="year" value="2016">2016</label><label><input type="radio" name="year" value="2020">2020</label><label><input type="radio" name="year" value="2024">2024</label></fieldset></div>
-<div class="read" aria-live="polite"><output id="share">62.7%</output><p id="where">of the 2024 vote for governor in Puerto Rico went to the PNP and PPD together.</p>
-<label for="town">Municipality</label><select id="town"><option value="">All of Puerto Rico</option></select></div>
-</div>
-</section>
-<section class="overview wrap"><div><h2>Start with the overview</h2>
-<p>A film of a minute and a half introduces the three papers. All the films have captions and a synthetic narrator.</p></div>
-<button class="film" data-src="films/overview.mp4" aria-label="Play the overview film, 1 min 36 s"><img src="films/overview.jpg" alt="" width="1280" height="628" loading="lazy"></button></section>
-<section class="papers wrap" id="papers" aria-label="Papers and films">
-<article class="paper" id="paper-1">
-<div><button class="film" data-src="films/paper-1.mp4" aria-label="Play the film about paper 1, 2 min 12 s"><img src="films/paper-1.jpg" alt="" width="1280" height="628" loading="lazy"></button></div>
-<div><h2>When did two-party politics give way?</h2>
-<p class="full">When the leading pair changes in Puerto Rico’s gubernatorial elections, 2004–2024</p>
-<p class="sum">The two established parties lost share in all 78 municipalities in 2016 and again in 2020, yet kept the top two places everywhere. In 2024 the PPD fell out of the top two in 46. In 14 of those it was already third in 2020 if two later allies are counted together.</p>
-<div class="acts"><a class="go" href="reader.html?paper=1">Read the paper</a>
-<a href="reader.html?paper=1&amp;doc=appendix">Read the appendix</a>
-<a href="papers/paper-1-article.pdf" download>Download PDF</a>
-<a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-1">Code and data</a></div>
-<details><summary>Abstract</summary><p>Puerto Rico’s two established parties lost support across the island before either lost its place among the local leaders. We trace both changes in 78 municipalities across six gubernatorial elections. In 2016 and 2020 their combined share fell everywhere while they kept the top two places. In 2024 the Partido Popular Democrático (PPD) left the leading pair in 46 municipalities. The main challenger was backed by two parties that had run separately in 2020. Counting those parties together in both years, the PPD already ranked third in 14 of the 46. Their joint share rose 3.39 points islandwide while the PPD lost 10.23. The established parties lost share as the two local leaders gained it in 29 municipalities with 55.69% of valid votes, or 22 with 45.86% when both changes exceed half a point. An alliance can turn earlier erosion into a visible change of rank.</p></details></div>
-</article>
-<article class="paper" id="paper-2">
-<div><button class="film" data-src="films/paper-2.mp4" aria-label="Play the film about paper 2, 2 min 35 s"><img src="films/paper-2.jpg" alt="" width="1280" height="628" loading="lazy"></button></div>
-<div><h2>What do stable places leave out?</h2>
-<p class="full">Who Gets Left Off the Map? Geographic Selection in Panels of Stable Precincts</p>
-<p class="sum">Following only places whose boundaries stayed the same understated the Independence Party by half a point in 2012 and by more than six in 2024. Most of the 2024 error comes from giving municipalities the wrong weight. The paper repeats the test in 48 states and Washington, D.C.</p>
-<div class="acts"><a class="go" href="reader.html?paper=2">Read the paper</a>
-<a href="reader.html?paper=2&amp;doc=appendix">Read the appendix</a>
-<a href="papers/paper-2-article.pdf" download>Download PDF</a>
-<a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-2">Code and data</a></div>
-<details><summary>Abstract</summary><p>How much electoral change do researchers miss when they follow only places with stable boundaries? In Puerto Rico, 182 matched units understate support for the Puerto Rican Independence Party by 0.52 percentage points in 2012 and 6.29 in 2024. Unequal municipal weights are the largest source at six geographic thresholds. Across 48 American states and the District of Columbia, errors in the 2016–2020 presidential swing are usually small. In New York, matched precincts show a 1.01-point Democratic gain while the full vote barely moved. Restoring county weights reduces that error from 1.06 to −0.10 points, but reweighting increases the error in 13 jurisdictions. New Mexico’s matched precincts also miss most of the growth in turnout inequality by income.</p></details></div>
-</article>
-<article class="paper" id="paper-3">
-<div><button class="film" data-src="films/paper-3.mp4" aria-label="Play the film about paper 3, 2 min 2 s"><img src="films/paper-3.jpg" alt="" width="1280" height="628" loading="lazy"></button></div>
-<div><h2>What can a map say about voters?</h2>
-<p class="full">From places to voters? How large must local differences be to explain an election?</p>
-<p class="sum">Juan Dalmau did better in places with more college graduates. That alone can’t show how graduates voted. The paper calculates how much neighbors would have to differ for each claim about them to be true.</p>
-<div class="acts"><a class="go" href="reader.html?paper=3">Read the paper</a>
-<a href="reader.html?paper=3&amp;doc=appendix">Read the appendix</a>
-<a href="papers/paper-3-article.pdf" download>Download PDF</a>
-<a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-3">Code and data</a></div>
-<details><summary>Abstract</summary><p>When a survey or model claims that two groups voted differently, how large must their differences be within neighborhoods? We derive two minimums that any such claim must meet while preserving every observed vote share and the assumed group sizes. One is the smallest ceiling on local differences. The other is their smallest weighted average. In Puerto Rico’s 2024 gubernatorial election, graduates lived disproportionately in places where Juan Dalmau was popular. Among eligible ordinary ballots, and assuming participation mirrored adult residence, a tie between graduates and other voters requires local differences that average at least 5.42 points across electoral units. Two ecological models imply opposite signs for Dalmau, and each requires an average above 37 points. In two American surveys, by comparison, graduates and other voters in the same ZIP code or polling place differed in support for Donald Trump by an average of about 7 to 9 points.</p></details></div>
-</article>
-</section>
-</main>
-<footer class="about wrap" id="about">
-<h2>About this project</h2>
-<p>Voto PR is research by Ian Flores Siaca. The papers are preprints and have not been peer reviewed. Each one describes how AI tools were used in the code, analysis and text.</p>
-<p>Election returns come from <a href="https://electionspuertorico.org/">Elecciones en Puerto Rico</a> and the Comisión Estatal de Elecciones. Municipal boundaries come from the U.S. Census Bureau, and the map leaves out the islands of Mona and Desecheo. Each paper lists its full sources.</p>
-<p>The <a href="https://github.com/ian-flores/voto-puerto-rico">code and data on GitHub</a> reproduce the results of each paper.</p>
-<p>The papers, films and code are licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. You may reuse them if you give credit. Data from other sources keeps its own terms.</p>
-<p>For questions or corrections, write to <a href="mailto:iflores.siaca@hey.com">iflores.siaca@hey.com</a>.</p>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Voto PR — Puerto Rico’s changing vote, 2004–2024</title>
+    <meta
+      name="description"
+      content="Explore six elections for governor in all 78 municipalities of Puerto Rico through an interactive map, four short films and three papers by Ian Flores Siaca."
+    />
+    <meta name="theme-color" content="#fbfaf5" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="home.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M5.5 4.6c0-1.3 1.4-2.1 2.5-1.4l12 7.4c1.1.6 1.1 2.2 0 2.8L8 20.8c-1.1.7-2.5-.1-2.5-1.4z"
+        />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.6" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.55v-2.17c-3.2.7-3.88-1.35-3.88-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap top">
+        <a class="brand" href="#top"><img src="icon.svg" width="39" height="26" alt="" />Voto PR</a>
+        <nav aria-label="Main">
+          <a class="map-link" href="#elections" aria-label="Election map"><span>Election </span>map</a>
+          <a href="#papers">Papers &amp; films</a>
+          <a href="#about">About</a>
+          <a class="repo" href="https://github.com/ian-flores/voto-puerto-rico" aria-label="Project on GitHub"
+            ><svg aria-hidden="true"><use href="#github" /></svg><span>GitHub</span
+            ><svg class="external" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap lead">
+        <section class="hero" aria-labelledby="headline">
+          <div class="eyebrow">Elections for governor <span>2004–2024</span></div>
+          <h1 id="headline">Puerto Rico’s<br />changing vote</h1>
+          <p>
+            The PNP and PPD won <strong>97%</strong> of the vote for governor in 2004. In 2024, they won
+            <strong>63%</strong>.
+          </p>
+          <div class="actions">
+            <a
+              class="primary"
+              data-film="overview"
+              data-title="Puerto Rico’s changing vote"
+              href="films/overview.mp4"
+              ><svg aria-hidden="true"><use href="#play" /></svg>Watch overview <span>1:36</span></a
+            >
+            <a class="explore" href="#papers"
+              >Read the papers <svg class="down" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="elections" class="map-panel" aria-labelledby="map-title">
+          <div class="map-key">
+            <h2 id="map-title">
+              <button class="terms" popovertarget="parties">PNP and PPD</button> vote share
+            </h2>
+            <div class="scale"><span>50%</span><i></i><span>100%</span></div>
+          </div>
+          <div popover id="parties">
+            <strong>PNP</strong> · Partido Nuevo Progresista<br />New Progressive Party
+            <hr />
+            <strong>PPD</strong> · Partido Popular Democrático<br />Popular Democratic Party
+            <button
+              class="icon-button"
+              popovertarget="parties"
+              popovertargetaction="hide"
+              aria-label="Close party names"
+            >
+              <svg aria-hidden="true"><use href="#close" /></svg>
+            </button>
+          </div>
+          <div class="geography">
+            <svg
+              id="map"
+              viewBox="108.5 -278.7 222.7 76.2"
+              role="img"
+              aria-label="Combined PNP and PPD vote share by municipality"
+            >
+              <g id="municipalities"></g>
+              <g id="outline" pointer-events="none" aria-hidden="true" fill="none" stroke-linejoin="round">
+                <path stroke="white" />
+                <path stroke="currentColor" />
+              </g>
+            </svg>
+            <div class="tooltip" hidden></div>
+            <noscript
+              >This interactive map needs JavaScript. You can still watch the films and download the papers
+              below.</noscript
+            >
+          </div>
+          <div class="timeline">
+            <button
+              type="button"
+              id="animate"
+              class="icon-button"
+              disabled
+              aria-label="Play election timeline"
+              title="Play election timeline"
+            >
+              <svg aria-hidden="true"><use href="#play" /></svg>
+            </button>
+            <fieldset class="years" disabled>
+              <legend class="sr-only">Election year</legend>
+              <label><input type="radio" name="year" value="2004" />2004</label>
+              <label><input type="radio" name="year" value="2008" />2008</label>
+              <label><input type="radio" name="year" value="2012" />2012</label>
+              <label><input type="radio" name="year" value="2016" />2016</label>
+              <label><input type="radio" name="year" value="2020" />2020</label>
+              <label><input type="radio" name="year" value="2024" checked />2024</label>
+            </fieldset>
+          </div>
+          <div class="readout">
+            <div class="place">
+              <div class="picker">
+                <svg aria-hidden="true"><use href="#pin" /></svg>
+                <select id="town" aria-label="Municipality" disabled>
+                  <option value="">All of Puerto Rico</option>
+                </select>
+                <svg aria-hidden="true"><use href="#chevron" /></svg>
+              </div>
+              <button id="reset" aria-label="Show all of Puerto Rico" title="Show all of Puerto Rico" hidden>
+                <svg aria-hidden="true"><use href="#close" /></svg>
+              </button>
+            </div>
+            <div role="status" aria-atomic="true">
+              <span id="where" class="sr-only">All of Puerto Rico in 2024</span>
+              <div class="result">
+                <span id="share">62.7%</span><span id="change">−34.4 pts <small>since 2004</small></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="papers" id="papers" aria-labelledby="papers-title">
+        <div class="wrap">
+          <div class="section-title">
+            <h2 id="papers-title">Papers &amp; films</h2>
+            <a data-film="overview" data-title="Puerto Rico’s changing vote" href="films/overview.mp4"
+              ><svg aria-hidden="true"><use href="#play" /></svg>Watch series overview <span>1:36</span></a
+            >
+          </div>
+          <article class="paper" id="paper-1">
+            <a
+              class="poster"
+              data-film="paper-1"
+              data-title="When did two-party politics give way?"
+              href="films/paper-1.mp4"
+              ><span class="sr-only">Play film 1, When did two-party politics give way? Duration </span>
+              <img src="films/paper-1.jpg" width="960" height="540" alt="" loading="lazy" />
+              <span class="start"
+                ><svg aria-hidden="true"><use href="#play" /></svg
+              ></span>
+              <span class="length">2:12</span>
+            </a>
+            <div class="summary">
+              <div class="eyebrow">Paper 01</div>
+              <h3>When did two-party politics give way?</h3>
+              <p>
+                The PNP and PPD lost ground in all 78 municipalities in 2016 and again in 2020. They still
+                held the top two places everywhere. In 2024, the PPD fell to third in 46 municipalities. What
+                changed when two challengers joined forces?
+              </p>
+              <div class="acts">
+                <a class="primary" href="reader.html?paper=1"
+                  >Read paper <svg aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+                <a href="reader.html?paper=1&amp;doc=appendix">Appendix</a>
+                <a href="papers/paper-1-article.pdf" download
+                  ><svg aria-hidden="true"><use href="#download" /></svg> PDF</a
+                >
+                <a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-1"
+                  >Code &amp; data <svg class="external" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+              <details>
+                <summary>Abstract</summary>
+                <h4>When the leading pair changes in Puerto Rico’s gubernatorial elections, 2004–2024</h4>
+                <p>
+                  Puerto Rico’s two established parties lost support across the island before either lost its
+                  place among the local leaders. We trace both changes in 78 municipalities across six
+                  gubernatorial elections. In 2016 and 2020 their combined share fell everywhere while they
+                  kept the top two places. In 2024 the Partido Popular Democrático (PPD) left the leading pair
+                  in 46 municipalities. The main challenger was backed by two parties that had run separately
+                  in 2020. Counting those parties together in both years, the PPD already ranked third in 14
+                  of the 46. Their joint share rose 3.39 points islandwide while the PPD lost 10.23. The
+                  established parties lost share as the two local leaders gained it in 29 municipalities with
+                  55.69% of valid votes, or 22 with 45.86% when both changes exceed half a point. An alliance
+                  can turn earlier erosion into a visible change of rank.
+                </p>
+              </details>
+            </div>
+          </article>
+          <article class="paper" id="paper-2">
+            <a
+              class="poster"
+              data-film="paper-2"
+              data-title="What do stable places leave out?"
+              href="films/paper-2.mp4"
+              ><span class="sr-only">Play film 2, What do stable places leave out? Duration </span>
+              <img src="films/paper-2.jpg" width="960" height="540" alt="" loading="lazy" />
+              <span class="start"
+                ><svg aria-hidden="true"><use href="#play" /></svg
+              ></span>
+              <span class="length">2:35</span>
+            </a>
+            <div class="summary">
+              <div class="eyebrow">Paper 02</div>
+              <h3>What do stable places leave out?</h3>
+              <p>
+                Tracking only places whose boundaries stayed the same understated support for the Independence
+                Party by half a point in 2012 and by more than six points in 2024. The study also tests this
+                approach in 48 US states and Washington, DC.
+              </p>
+              <div class="acts">
+                <a class="primary" href="reader.html?paper=2"
+                  >Read paper <svg aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+                <a href="reader.html?paper=2&amp;doc=appendix">Appendix</a>
+                <a href="papers/paper-2-article.pdf" download
+                  ><svg aria-hidden="true"><use href="#download" /></svg> PDF</a
+                >
+                <a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-2"
+                  >Code &amp; data <svg class="external" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+              <details>
+                <summary>Abstract</summary>
+                <h4>Who Gets Left Off the Map? Geographic Selection in Panels of Stable Precincts</h4>
+                <p>
+                  How much electoral change do researchers miss when they follow only places with stable
+                  boundaries? In Puerto Rico, 182 matched units understate support for the Puerto Rican
+                  Independence Party by 0.52 percentage points in 2012 and 6.29 in 2024. Unequal municipal
+                  weights are the largest source at six geographic thresholds. Across 48 American states and
+                  the District of Columbia, errors in the 2016–2020 presidential swing are usually small. In
+                  New York, matched precincts show a 1.01-point Democratic gain while the full vote barely
+                  moved. Restoring county weights reduces that error from 1.06 to −0.10 points, but
+                  reweighting increases the error in 13 jurisdictions. New Mexico’s matched precincts also
+                  miss most of the growth in turnout inequality by income.
+                </p>
+              </details>
+            </div>
+          </article>
+          <article class="paper" id="paper-3">
+            <a
+              class="poster"
+              data-film="paper-3"
+              data-title="What can a map say about voters?"
+              href="films/paper-3.mp4"
+              ><span class="sr-only">Play film 3, What can a map say about voters? Duration </span>
+              <img src="films/paper-3.jpg" width="960" height="540" alt="" loading="lazy" />
+              <span class="start"
+                ><svg aria-hidden="true"><use href="#play" /></svg
+              ></span>
+              <span class="length">2:02</span>
+            </a>
+            <div class="summary">
+              <div class="eyebrow">Paper 03</div>
+              <h3>What can a map say about voters?</h3>
+              <p>
+                Juan Dalmau did better in places with more college graduates. Did graduates prefer him? Local
+                results alone can’t tell us. This paper calculates how much neighbors’ votes would have to
+                differ for each possible answer to fit the returns.
+              </p>
+              <div class="acts">
+                <a class="primary" href="reader.html?paper=3"
+                  >Read paper <svg aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+                <a href="reader.html?paper=3&amp;doc=appendix">Appendix</a>
+                <a href="papers/paper-3-article.pdf" download
+                  ><svg aria-hidden="true"><use href="#download" /></svg> PDF</a
+                >
+                <a href="https://github.com/ian-flores/voto-puerto-rico/tree/main/replication/paper-3"
+                  >Code &amp; data <svg class="external" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+              <details>
+                <summary>Abstract</summary>
+                <h4>From places to voters? How large must local differences be to explain an election?</h4>
+                <p>
+                  When a survey or model claims that two groups voted differently, how large must their
+                  differences be within neighborhoods? We derive two minimums that any such claim must meet
+                  while preserving every observed vote share and the assumed group sizes. One is the smallest
+                  ceiling on local differences. The other is their smallest weighted average. In Puerto Rico’s
+                  2024 gubernatorial election, graduates lived disproportionately in places where Juan Dalmau
+                  was popular. Among eligible ordinary ballots, and assuming participation mirrored adult
+                  residence, a tie between graduates and other voters requires local differences that average
+                  at least 5.42 points across electoral units. Two ecological models imply opposite signs for
+                  Dalmau, and each requires an average above 37 points. In two American surveys, by
+                  comparison, graduates and other voters in the same ZIP code or polling place differed in
+                  support for Donald Trump by an average of about 7 to 9 points.
+                </p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="about" id="about">
+      <div class="wrap">
+        <div>
+          <h2>About Voto PR</h2>
+          <p>Research by <strong>Ian Flores Siaca</strong>.</p>
+          <a href="mailto:iflores.siaca@hey.com">iflores.siaca@hey.com</a>
+        </div>
+        <div>
+          <p>These papers are preprints and have not been peer reviewed.</p>
+          <p>
+            Election returns come from
+            <a href="https://electionspuertorico.org/">Elecciones en Puerto Rico</a> and the Comisión Estatal
+            de Elecciones. Municipal boundaries come from the US Census Bureau. The map omits Mona and
+            Desecheo. Each paper lists its full sources.
+          </p>
+          <p>
+            The <a href="https://github.com/ian-flores/voto-puerto-rico">code and data</a> reproduce the
+            results.
+          </p>
+        </div>
+        <div class="credits">
+          <span
+            >© 2026 Ian Flores Siaca ·
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Third-party
+            data retains its original terms.</span
+          >
+          <a href="#top"
+            >Back to top <svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="cinema" aria-labelledby="film-title">
+      <header>
+        <h2 id="film-title">Voto PR</h2>
+        <form method="dialog">
+          <button class="icon-button" autofocus aria-label="Close film">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </form>
+      </header>
+      <div class="screening">
+        <div class="player">
+          <video controls playsinline preload="none" aria-labelledby="film-title"></video>
+          <p id="play-error" hidden>
+            Playback unavailable. Use the download link below or read the transcript.
+          </p>
+        </div>
+        <div class="guide">
+          <div class="switch">
+            <button aria-pressed="true" aria-controls="chapters">Chapters</button>
+            <button aria-pressed="false" aria-controls="transcript">Transcript</button>
+          </div>
+          <div id="chapters" class="cue-list"></div>
+          <div id="transcript" class="cue-list" hidden></div>
+        </div>
+      </div>
+      <footer>
+        <a id="save-film" download
+          ><svg aria-hidden="true"><use href="#download" /></svg>Download film</a
+        >
+        <a id="save-vtt" download>Captions (.vtt)</a>
+        <a id="film-paper"
+          >Read paper <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </footer>
+    </dialog>
+  </body>
 </html>

@@ -1,0 +1,98 @@
+{
+  "overview": {
+    "duration": 96.2,
+    "chapters": [
+      [
+        0.0,
+        "Puerto Rico’s changing vote"
+      ],
+      [
+        19.23,
+        "The leading pair"
+      ],
+      [
+        45.33,
+        "Stable boundaries"
+      ],
+      [
+        64.9,
+        "Places and voters"
+      ]
+    ]
+  },
+  "paper-1": {
+    "duration": 131.9,
+    "chapters": [
+      [
+        0.0,
+        "A declining share"
+      ],
+      [
+        28.63,
+        "A new top two"
+      ],
+      [
+        45.2,
+        "Counting the allies"
+      ],
+      [
+        79.9,
+        "San Juan and beyond"
+      ],
+      [
+        107.7,
+        "Three turning points"
+      ]
+    ]
+  },
+  "paper-2": {
+    "duration": 154.5,
+    "chapters": [
+      [
+        0.0,
+        "When boundaries move"
+      ],
+      [
+        16.6,
+        "Stable voting units"
+      ],
+      [
+        51.03,
+        "Unequal weights"
+      ],
+      [
+        91.63,
+        "A test across the US"
+      ],
+      [
+        134.0,
+        "Checking the result"
+      ]
+    ]
+  },
+  "paper-3": {
+    "duration": 122.1,
+    "chapters": [
+      [
+        0.0,
+        "The map and the voter"
+      ],
+      [
+        18.1,
+        "Two imaginary places"
+      ],
+      [
+        35.77,
+        "The minimum difference"
+      ],
+      [
+        60.73,
+        "Surveys and models"
+      ],
+      [
+        86.97,
+        "A point of comparison"
+      ]
+    ]
+  }
+}

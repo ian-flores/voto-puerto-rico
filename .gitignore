@@ -2,3 +2,6 @@
 __pycache__/
 .DS_Store
 .ds-mods/
+node_modules/
+.ruff_cache/
+.pytest_cache/

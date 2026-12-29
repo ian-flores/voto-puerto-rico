@@ -1,0 +1,182 @@
+# overview 96.2
+@0 Puerto Rico’s changing vote
+0.47 In 2004, two parties took 97% of the vote for governor of Puerto Rico.
+6.30 By 2024 they took 63%, and one of them had dropped out of the top two.
+12.05 This project brings together the returns,
+14.49 maps and census data around that change,
+17.07 and three papers that study it.
+18.88
+@19.23 The leading pair
+19.23 The first paper asks when the change happened.
+22.30 The two parties lost ground in every municipality in 2016,
+26.80 and again in 2020, but they kept the top two places.
+30.87 In 2024 the Popular Democratic Party lost its place in 46 of 78.
+37.40 In 14 of those, it was already third in 2020
+40.98 if two parties that later formed an alliance are counted together.
+44.80
+@45.33 Stable boundaries
+45.33 The second paper asks what you miss
+47.48 by following only the places whose boundaries stayed the same.
+51.49 In 2012 those places understated the Independence Party by half a point.
+56.64 In 2024 it was more than six, mostly because they give
+60.95 municipalities such as San Juan the wrong weight.
+64.40
+@64.9 Places and voters
+64.90 The third paper asks what a map can say about voters.
+68.13 The Independence Party’s candidate, Juan Dalmau,
+71.15 did better in places with more college graduates,
+74.30 but that alone can’t show how graduates voted.
+77.32 The paper measures how much neighbors
+79.99 would have to differ for each claim to hold.
+82.02 If both groups turn out equally, equal support for Dalmau needs
+86.05 an average difference of at least 5.4 points within voting units.
+90.48
+90.99 Each paper has its own short film.
+93.06
+# paper-1 131.9
+@0 A declining share
+0.46 In 2004, two parties took 97% of the vote for governor of Puerto Rico.
+6.44 By 2024, the same two parties took 63%.
+11.14
+11.65 Most of that loss came in two elections.
+14.55 In 2016 their combined share fell in all 78 municipalities,
+19.08 and in 2020 it fell in all 78 again.
+23.28 But in every one of those places,
+25.17 the same two parties still finished first and second.
+28.10
+@28.63 A new top two
+28.63 That changed in 2024. The Popular Democratic Party, the PPD,
+33.77 dropped out of the top two in 46 municipalities, which cast 72% of the vote.
+40.44 On the map it looks sudden, but part of it was already there in 2020.
+44.68
+@45.2 Counting the allies
+45.20 The main challenger in 2024, Juan Dalmau, was backed by two parties
+50.53 that had run separate candidates four years earlier.
+53.85 Add up those two parties’ votes in 2020,
+56.82 and the PPD was already third in 14 of the 46.
+60.95
+61.43 Counted together, the two allies gained 3.4 points
+65.22 across the island between 2020 and 2024.
+69.04 The New Progressive Party gained 8.1, and the PPD lost 10.2.
+74.99 So the PPD’s own losses account for most of its fall behind the allies.
+79.49
+@79.9 San Juan and beyond
+79.90 San Juan shows two changes at once.
+82.15 The two established parties fell from 57% to 50%,
+86.02 while the top two candidates rose from 57% to 82%.
+90.64 If the allies are counted together in 2020, that rise starts from 70%.
+95.93 The same pattern appears in 29 municipalities, which cast 56% of the vote.
+101.74 Counting only changes larger than half a point leaves 22, with 46%.
+107.26
+@107.7 Three turning points
+107.70 So the date of the change depends on what you count.
+111.02 The two parties’ sustained decline began in 2016.
+115.21 By 2020, the later allies’ combined vote
+118.70 had passed one of them in 20 municipalities.
+121.53 The official ranking changed in 2024.
+124.58 These returns can’t show where the PPD’s former voters went.
+128.87
+# paper-2 154.5
+@0 When boundaries move
+0.32 To see how a place’s politics changed,
+3.04 you compare the same place in two elections.
+6.02 But the boundaries of voting areas move,
+8.50 and a result can change when nobody changed their vote.
+11.95 One fix is to follow only the places whose boundaries stayed the same.
+16.07
+@16.6 Stable voting units
+16.60 In Puerto Rico, a strict test leaves 182
+20.75 of the 1,291 voting units used in 2024.
+25.42 They hold 11% of the ordinary ballots,
+28.32 which leave out groups such as mail and absentee votes.
+31.78
+32.30 In 2012, those places understated support
+35.07 for the Independence Party by half a point.
+38.09 In 2024, when an alliance backed its candidate,
+41.70 they understated it by more than six.
+44.48 They showed 28.2%. All ordinary ballots gave 34.5%.
+50.53
+@51.03 Unequal weights
+51.03 The main reason is weight. San Juan cast 10% of the ordinary vote,
+55.85 but it supplies only 3% of the votes in the stable places.
+59.76 Unequal weights like that explain about 4.5 points of the shortfall.
+63.98 A looser or stricter boundary test moves the shortfall
+67.05 between about 2 and 11 points, but weight stays the largest cause.
+71.73
+72.27 The weights were about as uneven in 2012.
+75.63 The error was small then, because the party’s support
+78.85 barely varied from one municipality to the next.
+81.72 By 2024 the gap between its strongest and weakest municipality
+86.42 was 34 points, and the same imbalance produced a large error.
+90.97
+@91.63 A test across the US
+91.63 The paper runs a similar test on two presidential elections,
+95.08 in 48 states and Washington, DC.
+97.86 The error in the swing is usually small, 0.14 points on average.
+103.26 New York shows how it can go wrong.
+105.49 New York City cast 35% of the state’s vote,
+108.81 but only 20% of the vote in matched precincts.
+112.13 The city moved toward the Republicans
+114.36 while the rest of the state moved toward the Democrats.
+117.18 The matched precincts show a one-point Democratic gain.
+120.77 In the full count, almost nothing changed.
+123.75 Giving each county its true weight removes nearly all of that error,
+127.79 and halves the average across the states.
+130.12 But in 13 of the 49, it made the error larger.
+133.59
+@134 Checking the result
+134.00 So before relying on stable places,
+136.54 apply their weights to the full returns of every county or municipality.
+141.01 If the result misses the true total,
+143.48 the choice of places is shaping the answer.
+146.14 If it matches, the places can still be unusual
+149.38 within each county or municipality.
+151.43
+# paper-3 122.1
+@0 The map and the voter
+0.46 In 2024, the parts of Puerto Rico with more college graduates
+5.15 gave more of their votes to Juan Dalmau,
+7.98 the Independence Party’s candidate for governor.
+10.68 Did graduates prefer him? The returns can’t say directly,
+14.48 because they count votes by place and not by person.
+17.54
+@18.1 Two imaginary places
+18.10 Here is an invented example with two places.
+21.05 Within each one, graduates and everyone else
+23.24 support the candidate at exactly the same rate.
+26.67 Put the two places together, and graduates still come out ahead,
+30.13 47% to 36%. More of them live where the candidate is popular.
+35.29
+@35.77 The minimum difference
+35.77 Now the real returns.
+37.41 Suppose graduates turn out at the same rate
+40.31 as their neighbors, and vote just like them.
+42.27 Dalmau’s support would still be 5 points higher
+44.85 among graduates than among everyone else.
+47.44 To cancel that gap, graduates and their neighbors in the same
+51.57 voting unit would have to differ by at least 5.4 points, on average.
+56.17 Measured within whole municipalities, 2.6 points would do.
+60.25
+@60.73 Surveys and models
+60.73 The same calculation works for any claim about how the two groups voted.
+64.75 It gives the smallest average difference
+67.52 between neighbors that the claim requires.
+69.27 One reading of a pre-election survey needs 12.8 points.
+73.41 Two other readings of the same survey need 18 and 29.
+77.66 Two statistical models of the same returns
+80.22 disagree about which group favored Dalmau.
+83.16 One needs 38 points, and the other 45.
+86.77
+@86.97 A point of comparison
+86.97 For comparison, in two American surveys, graduates and others
+90.94 in the same ZIP code or polling place differed over Donald Trump
+94.85 by about 7 to 9 points on average.
+97.93 By that standard, equal support needs nothing unusual.
+101.75 The first survey reading needs somewhat more,
+104.52 and both models need several times more.
+107.75 Those are other electorates, so they set no limit for Puerto Rico.
+111.44
+111.91 The calculation doesn’t settle how graduates voted.
+114.98 It shows how much neighbors
+116.38 would have to differ for each answer to be true.
+118.84

@@ -10,7 +10,20 @@ Three papers and four short films about Puerto Rico’s elections for governor, 
 | 2. Who Gets Left Off the Map? Geographic Selection in Panels of Stable Precincts | [Article](docs/papers/paper-2-article.pdf), [appendix](docs/papers/paper-2-appendix.pdf) | [replication/paper-2](replication/paper-2) |
 | 3. From places to voters? How large must local differences be to explain an election? | [Article](docs/papers/paper-3-article.pdf), [appendix](docs/papers/paper-3-appendix.pdf) | [replication/paper-3](replication/paper-3) |
 
-The papers are preprints and have not been peer reviewed. Each one describes how AI tools were used in the code, analysis and text.
+The papers are preprints and have not been peer reviewed.
+
+## Preview and test the site
+
+The site in `docs/` runs as static files on GitHub Pages. The local server supports seeking in the films. From the repository root, use Node.js 22 and run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the loopback address printed by the server. Run `npm test` with Google Chrome installed. The smoke test starts its own local server and checks all 468 municipality and year combinations, map interactions, film playback and captions, and the PDF reader. It also runs automated accessibility checks with axe.
+
+See [the editing guide](films-src/README.md) to change a caption or rebuild a film.
 
 ## Reproduce the results
 
