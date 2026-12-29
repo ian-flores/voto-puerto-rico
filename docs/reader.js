@@ -1,32 +1,78 @@
-import * as pdfjs from "./pdfjs/pdf.min.mjs";
-pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
-const papers = await (await fetch("papers.json")).json();
 const q = new URLSearchParams(location.search),
   $ = (s) => document.querySelector(s);
-const paper = papers.find((p) => String(p.id) === q.get("paper")) || papers[0];
+const id = /^[123]$/.test(q.get("paper")) ? q.get("paper") : "1";
 const kind = q.get("doc") === "appendix" ? "appendix" : "article",
-  file = `papers/paper-${paper.id}-${kind}.pdf`;
-document.title = (kind === "appendix" ? "Appendix to " : "") + paper.title;
-$("#title").textContent = document.title;
+  file = `papers/paper-${id}-${kind}.pdf`;
+const requested = Number(location.hash.match(/^#page=(\d+)$/)?.[1]) || 1;
 $("#save").href = file;
-$(".return").href = "./#paper-" + paper.id;
+$("#direct").href = requested > 1 ? file + "#page=" + requested : file;
+$(".return").href = "./#paper-" + id;
+$("#retry").onclick = () => location.reload();
+function title(text) {
+  document.title = (kind === "appendix" ? "Appendix to " : "") + text;
+  $("#title").textContent = document.title;
+}
+// A slow or missing title index must never block the paper or download link.
+title("Paper " + id);
+fetch("papers.json")
+  .then((response) => response.json())
+  .then((papers) => {
+    const paper = papers.find((p) => String(p.id) === id);
+    if (paper) title(paper.title);
+  })
+  .catch(() => {}); // Keep the numbered title while offline.
 const bar = $(".bar");
 new ResizeObserver(() => {
   document.body.style.setProperty("--bar-height", bar.offsetHeight + "px");
 }).observe(bar);
 for (const k of ["article", "appendix"]) {
   const a = $("#" + k);
-  a.href = `reader.html?paper=${paper.id}&doc=${k}`;
+  a.href = `reader.html?paper=${id}&doc=${k}`;
   if (k === kind) a.setAttribute("aria-current", "page");
 }
 const box = $("#pages"),
   num = $("#num"),
   views = [];
-let pdf,
+let pdfjs,
+  pdf,
   zoom = 1,
   current = 1,
   seen,
   revision = 0;
+
+function offerRetry(message) {
+  $("#msg [role=status]").textContent = message;
+  $("#retry").hidden = false;
+}
+
+// Each PDF is under 700 KB. Fetch the whole file, allowing extra time on a slow connection.
+async function readFile() {
+  for (const retry of [false, true]) {
+    try {
+      const response = await fetch(file, {
+        signal: AbortSignal.timeout(retry ? 30000 : 6500),
+        cache: retry ? "reload" : "default",
+      });
+      if (!response.ok) throw Error("PDF request failed (" + response.status + ")");
+      return await response.arrayBuffer();
+    } catch (error) {
+      if (retry) throw error;
+      $("#msg [role=status]").textContent = "Retrying the paper download…";
+    }
+  }
+}
+
+async function addText(v, page, viewport, version) {
+  const layer = document.createElement("div");
+  layer.className = "textLayer";
+  v.el.style.setProperty("--total-scale-factor", v.scale);
+  await new pdfjs.TextLayer({
+    textContentSource: page.streamTextContent(),
+    container: layer,
+    viewport,
+  }).render();
+  if (version === revision) v.el.append(layer);
+}
 async function paint(v) {
   if (v.done === revision || v.busy) return;
   v.busy = true;
@@ -40,18 +86,19 @@ async function paint(v) {
     canvas.height = Math.floor(view.height * ratio);
     canvas.setAttribute("aria-hidden", "true");
     await page.render({ canvas, viewport: view, transform: [ratio, 0, 0, ratio, 0, 0] }).promise;
-    const text = document.createElement("div");
-    text.className = "textLayer";
-    v.el.style.setProperty("--total-scale-factor", v.scale);
-    await new pdfjs.TextLayer({
-      textContentSource: page.streamTextContent(),
-      container: text,
-      viewport: view,
-    }).render();
+    if (z !== revision) return;
+    v.el.replaceChildren(canvas);
+    v.done = z;
+    addText(v, page, view, z).catch((error) => console.warn("Reader text layer", error));
+  } catch (error) {
     if (z === revision) {
-      v.el.replaceChildren(canvas, text);
-      v.done = z;
+      if (!v.el.isConnected) throw error;
+      const link = document.createElement("a");
+      link.href = file + "#page=" + v.n;
+      link.textContent = "Open page " + v.n + " in the PDF";
+      v.el.replaceChildren(link);
     }
+    console.warn("Reader page " + v.n, error);
   } finally {
     v.busy = false;
     if (z !== revision && v.near) paint(v);
@@ -89,20 +136,28 @@ function rescale(z) {
   layout();
   go(n);
 }
+const slow = setTimeout(() => offerRetry("This paper is taking longer than usual."), 8000);
 try {
-  pdf = await pdfjs.getDocument({ url: file }).promise;
+  const [library, data] = await Promise.all([import("./pdfjs/pdf.min.mjs"), readFile()]);
+  pdfjs = library;
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
+  pdf = await pdfjs.getDocument({ data }).promise;
+  const start = Math.min(requested, pdf.numPages);
+  // The papers all use a uniform page size. Render the requested page first.
+  const first = await pdf.getPage(start);
+  const { width: w, height: h } = first.getViewport({ scale: 1 });
   for (let n = 1; n <= pdf.numPages; n++) {
-    const { width: w, height: h } = (await pdf.getPage(n)).getViewport({ scale: 1 }),
-      el = document.createElement("section");
+    const el = document.createElement("section");
     el.className = "page";
     el.setAttribute("aria-label", `Page ${n}`);
     views.push({ n, w, h, el });
   }
-  $("#msg").remove();
-  box.append(...views.map((v) => v.el));
+  layout();
+  await paint(views[start - 1]);
+  clearTimeout(slow);
+  box.replaceChildren(...views.map((v) => v.el));
   $("#count").textContent = pdf.numPages;
   num.max = pdf.numPages;
-  layout();
   seen = new IntersectionObserver(
     (es) =>
       es.forEach((e) => {
@@ -139,13 +194,10 @@ try {
   };
   $("#in").onclick = () => rescale(zoom + 0.2);
   $("#out").onclick = () => rescale(zoom - 0.2);
-  mark(1);
-  const start = +(location.hash.match(/^#page=(\d+)$/) || [])[1];
-  if (start) go(start);
+  mark(start);
+  if (start > 1) go(start);
 } catch (e) {
+  clearTimeout(slow);
   console.error(e);
-  $("#msg")?.replaceChildren(
-    "The reader could not open this paper. ",
-    Object.assign(document.createElement("a"), { href: file, textContent: "Open the PDF directly" }),
-  );
+  if ($("#msg")) offerRetry("The reader could not open this paper.");
 }

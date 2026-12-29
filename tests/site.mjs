@@ -1,4 +1,3 @@
-// Start the same static site as GitHub Pages on an OS-assigned loopback port.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { once } from "node:events";
@@ -10,16 +9,18 @@ import { shareColor, shareLegend } from "../docs/share-scale.js";
 const json = (name) => JSON.parse(readFileSync("docs/" + name));
 const { island, towns } = json("map.json");
 const films = json("films/index.json");
-const app = httpServer.createServer({ root: "docs", cache: -1 });
-const server = app.server;
-app.listen(0, "127.0.0.1");
-await once(server, "listening");
-const base = "http://127.0.0.1:" + server.address().port + "/";
+const live = process.argv.includes("--live");
+let app;
+let base = "https://ian-flores.github.io/voto-puerto-rico/";
+if (!live) {
+  app = httpServer.createServer({ root: "docs", cache: -1 });
+  app.listen(0, "127.0.0.1");
+  await once(app.server, "listening");
+  base = "http://127.0.0.1:" + app.server.address().port + "/";
+}
 const errors = [];
 let browser;
 try {
-  assert.equal((await fetch(base)).status, 200);
-  console.log("PASS  Static server returned HTTP 200");
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
   const context = await browser.newContext({
     viewport: { width: 1360, height: 880 },
@@ -27,7 +28,7 @@ try {
     hasTouch: true,
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(live ? 22000 : 10000);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.status() + " " + r.url());
@@ -42,7 +43,8 @@ try {
     );
     console.log("PASS  axe, " + name);
   }
-  await page.goto(base);
+  assert.equal((await page.goto(base)).status(), 200);
+  console.log("PASS  HTTP 200 " + base);
   await $("#municipalities path").first().waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await $("#municipalities path").count(), 78);
@@ -156,7 +158,8 @@ try {
     const transcript = readFileSync("docs/films/" + name + ".vtt", "utf8");
     await page.waitForFunction(() => document.querySelector("#transcript button"));
     assert.equal(await $("#transcript button").count(), transcript.match(/-->/g).length);
-    assert(await v.evaluate((el) => Array.from(el.textTracks).some((t) => t.mode === "showing")));
+    assert.equal(await v.evaluate((el) => el.controls), !mobile);
+    assert.equal(await v.evaluate((el) => el.textTracks[0].mode), mobile ? "hidden" : "showing");
     if (name === "overview") await audit("film viewer");
     for (const [index, [start]] of chapters.entries()) {
       const chapter = $("#chapters button").nth(index);
@@ -169,6 +172,44 @@ try {
         (i) => document.querySelectorAll("#chapters button")[i].hasAttribute("aria-current"),
         index,
       );
+    }
+    if (mobile) {
+      // The final chapters in both films used to lose chart labels to the caption overlay.
+      const checkCaption = () =>
+        page.waitForFunction(() => {
+          const video = document.querySelector("video");
+          const cue = video.textTracks[0].activeCues?.[0];
+          const line = document.querySelector("#captions");
+          const controls = document.querySelector("#film-controls");
+          return (
+            !video.controls &&
+            cue &&
+            line.textContent === cue.text &&
+            line.getBoundingClientRect().top >= video.getBoundingClientRect().bottom &&
+            controls.getBoundingClientRect().top >= line.getBoundingClientRect().bottom
+          );
+        });
+      await checkCaption();
+      await $("#play-film").tap();
+      assert(await v.evaluate((el) => el.paused));
+      await $("#toggle-captions").tap();
+      assert(await $("#captions").isHidden());
+      assert.equal(await $("#toggle-captions").getAttribute("aria-pressed"), "false");
+      await $("#toggle-captions").tap();
+      await checkCaption();
+      await $("#mute-film").tap();
+      assert(await v.evaluate((el) => el.muted));
+      await $("#mute-film").tap();
+      await $("#expand-film").tap();
+      await page.waitForFunction(() => document.fullscreenElement?.textTracks[0].mode === "showing");
+      assert(await $("#captions").isHidden());
+      await page.evaluate(() => document.exitFullscreen());
+      await checkCaption();
+      await $("#seek").press("Home");
+      await page.waitForFunction(() => document.querySelector("video").currentTime === 0);
+      await $("#play-film").tap();
+      await checkCaption();
+      console.log("PASS  " + name + " chart clearance, playback controls, CC toggle and full screen");
     }
     await click('[aria-controls="transcript"]');
     const cue = $("#transcript button").nth(2);
@@ -202,7 +243,9 @@ try {
     assert.equal(await $(paper + " [download]").getAttribute("href"), "papers/paper-" + i + "-article.pdf");
     await click(paper + " .primary");
     await $(".page canvas").first().waitFor();
-    assert((await $("#title").innerText()).includes(json("papers.json")[i - 1].title));
+    await $("#title")
+      .filter({ hasText: json("papers.json")[i - 1].title })
+      .waitFor({ state: "attached" });
     assert(Number(await $("#count").innerText()) > 2);
     if (i === 1) await audit("paper reader");
     await click("#next");
@@ -229,9 +272,29 @@ try {
     if (i === 1) await page.setViewportSize({ width: 360, height: 800 });
   }
   console.log("PASS  All articles, appendices, abstracts, zoom, paging, PDF links and return navigation");
+  // Simulate network failures inside this browser after checking the unmodified site.
+  const paper = "papers/paper-1-article.pdf";
+  let attempts = 0;
+  await page.route("**/papers.json", (route) => route.abort());
+  await page.route(base + paper, (route) => (++attempts === 1 ? route.abort("timedout") : route.continue()));
+  await page.goto(base + "reader.html?paper=1#page=7");
+  await $('[aria-label="Page 7"] canvas').waitFor();
+  await $('[aria-label="Page 7"] .textLayer span').first().waitFor({ state: "attached" });
+  assert.equal(attempts, 2);
+  assert.equal(await $("#num").inputValue(), "7");
+  assert.equal(await $("#save").getAttribute("href"), paper);
+  await page.unrouteAll();
+  await page.route(base + paper, (route) => route.abort("timedout"));
+  await page.reload();
+  await $("#retry").waitFor();
+  assert.equal(await $("#direct").getAttribute("href"), paper + "#page=7");
+  await page.unrouteAll();
+  await click("#retry");
+  await $('[aria-label="Page 7"] canvas').waitFor();
+  console.log("PASS  Missing titles, PDF retry, direct link and manual recovery at page 7");
   assert.deepEqual(errors, []);
   console.log("PASS  No browser exceptions or failed HTTP responses");
 } finally {
   await browser?.close();
-  app.close();
+  app?.close();
 }

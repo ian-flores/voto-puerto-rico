@@ -148,7 +148,94 @@ const video = $("video");
 const switches = $$(".switch button");
 const chapters = $("#chapters");
 const transcript = $("#transcript");
+const compact = matchMedia("(max-width: 55rem)");
+const controls = $("#film-controls");
+const seek = $("#seek");
+const expand = $("#expand-film");
+const captionButton = $("#toggle-captions");
+const captionLine = $("#captions");
 let captions = true;
+
+// In the stacked player, native controls can move captions up over chart labels.
+// Keep the browser's cue timing but put the text below the picture.
+function showCue() {
+  const cues = video.textTracks[0]?.activeCues;
+  captionLine.textContent = !captionLine.hidden && cues ? Array.from(cues, (cue) => cue.text).join(" ") : "";
+}
+function syncPlayer() {
+  const track = video.querySelector("track");
+  if (!track) return;
+  const inline =
+    compact.matches &&
+    !document.fullscreenElement &&
+    !video.webkitDisplayingFullscreen &&
+    document.pictureInPictureElement !== video;
+  video.controls = controls.hidden = !inline;
+  captionButton.hidden = track.readyState === HTMLTrackElement.ERROR;
+  captionButton.setAttribute("aria-pressed", String(captions));
+  captionLine.hidden = !inline || !captions || captionButton.hidden;
+  track.track.mode = captions && !inline ? "showing" : "hidden";
+  showCue();
+}
+captionButton.onclick = () => {
+  captions = !captions;
+  syncPlayer();
+};
+video.textTracks.addEventListener("change", () => {
+  const track = video.textTracks[0];
+  if (!track) return;
+  if (video.controls) captions = track.mode === "showing";
+  else if (track.mode === "showing") {
+    captions = true;
+    syncPlayer();
+  }
+});
+compact.addEventListener("change", syncPlayer);
+document.addEventListener("fullscreenchange", syncPlayer);
+for (const event of [
+  "webkitbeginfullscreen",
+  "webkitendfullscreen",
+  "enterpictureinpicture",
+  "leavepictureinpicture",
+]) {
+  video.addEventListener(event, syncPlayer);
+}
+
+function timestamp(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+}
+function updatePlayback() {
+  const time = timestamp(video.currentTime);
+  const duration = timestamp(seek.max);
+  $("#elapsed").textContent = time + " / " + duration;
+  seek.value = video.currentTime;
+  seek.setAttribute("aria-valuetext", time + " of " + duration);
+}
+function setIcon(selector, label, icon) {
+  const button = $(selector);
+  button.setAttribute("aria-label", label);
+  button.querySelector("use").setAttribute("href", "#" + icon);
+}
+function togglePlayback() {
+  if (video.paused) play();
+  else video.pause();
+}
+$("#play-film").onclick = togglePlayback;
+video.onclick = () => {
+  if (!video.controls) togglePlayback();
+};
+video.onplay = () => setIcon("#play-film", "Pause", "pause");
+video.onpause = () => setIcon("#play-film", "Play", "play");
+$("#mute-film").onclick = () => (video.muted = !video.muted);
+video.onvolumechange = () =>
+  setIcon("#mute-film", video.muted ? "Unmute" : "Mute", video.muted ? "silent" : "sound");
+seek.oninput = () => (video.currentTime = seek.valueAsNumber);
+expand.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
+expand.onclick = async () => {
+  if (document.fullscreenEnabled) await video.requestFullscreen();
+  else video.webkitEnterFullscreen();
+};
+
 function selectPanel(button) {
   for (const tab of switches) {
     const active = tab === button;
@@ -164,6 +251,7 @@ function reveal(list) {
   if (relative < 0 || relative + current.offsetHeight > list.clientHeight) list.scrollTop += relative;
 }
 function markTime() {
+  updatePlayback();
   for (const list of [chapters, transcript]) {
     const active = [...list.children].findLast((el) => Number(el.dataset.time) <= video.currentTime + 0.02);
     const previous = list.querySelector("[aria-current]");
@@ -181,7 +269,7 @@ function play() {
 function cue(time, label) {
   const item = document.createElement("button");
   const stamp = document.createElement("time");
-  stamp.textContent = Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2, "0");
+  stamp.textContent = timestamp(time);
   stamp.dateTime = "PT" + time + "S";
   item.dataset.time = time;
   item.append(stamp, document.createTextNode(label));
@@ -199,7 +287,7 @@ function openFilm(link, details) {
   track.srclang = "en";
   track.label = "English";
   track.src = "films/" + film + ".vtt";
-  track.default = captions;
+  track.track.oncuechange = showCue;
   $("#film-title").textContent = link.dataset.title;
   $("#save-film").href = link.href;
   $("#save-film").download = film + ".mp4";
@@ -215,15 +303,19 @@ function openFilm(link, details) {
   track.onload = () => {
     if (!track.isConnected) return;
     transcript.replaceChildren(...Array.from(track.track.cues, (part) => cue(part.startTime, part.text)));
+    showCue();
     markTime();
   };
   track.onerror = () => {
+    if (!track.isConnected) return;
+    captionButton.hidden = captionLine.hidden = true;
     transcript.textContent = "Transcript unavailable.";
   };
   video.replaceChildren(track);
   video.poster = "films/" + film + ".jpg";
   video.src = link.href;
-  track.track.mode = captions ? "showing" : "hidden";
+  seek.max = details.duration;
+  syncPlayer();
   dialog.showModal();
   markTime();
   play();
@@ -248,12 +340,11 @@ dialog.addEventListener("click", (event) => {
     dialog.close();
 });
 dialog.addEventListener("close", () => {
-  const track = video.querySelector("track");
-  if (track) captions = track.track.mode === "showing";
   video.pause();
   video.removeAttribute("src");
   video.removeAttribute("poster");
   video.replaceChildren();
+  captionLine.textContent = "";
   video.load();
 });
 json("films/index.json")

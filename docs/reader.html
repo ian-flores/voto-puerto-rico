@@ -6,6 +6,7 @@
     <title>Paper reader</title>
     <link rel="icon" href="icon.svg" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="pdfjs/pdf.min.mjs" />
     <script type="module" src="reader.js"></script>
   </head>
   <body class="reader">
@@ -24,7 +25,13 @@
       </div>
       <a id="save" download><span>Download </span>PDF <span aria-hidden="true">↓</span></a>
     </header>
-    <main id="pages"><p id="msg">Opening the paper…</p></main>
+    <main id="pages">
+      <p id="msg">
+        <span role="status">Opening the paper…</span>
+        <a id="direct">Open the PDF directly</a>
+        <button id="retry" hidden>Try again</button>
+      </p>
+    </main>
     <noscript
       ><p>
         The reader needs JavaScript. You can download each PDF from the <a href="./">home page</a>.

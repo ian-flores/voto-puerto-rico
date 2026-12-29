@@ -23,6 +23,8 @@ npm run dev
 
 Open the loopback address printed by the server. Run `npm test` with Google Chrome installed. The smoke test starts its own local server and checks all 468 municipality and year combinations, map interactions, film playback and captions, and the PDF reader. It also runs automated accessibility checks with axe.
 
+After GitHub Pages deploys, run `npm test -- --live` to check the published site. Both runs test caption placement on phones and simulate interrupted PDF downloads in the test browser.
+
 See [the editing guide](films-src/README.md) to change a caption or rebuild a film.
 
 ## Reproduce the results
